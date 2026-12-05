@@ -1,4 +1,5 @@
 name: Build
+# Keep push-triggered CI available for the Dummy Auto Hammer feature branch.
 
 on:
   workflow_dispatch:
