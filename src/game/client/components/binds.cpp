@@ -558,7 +558,7 @@ void CBinds::SetDDRaceBinds(bool FreeOnly)
 
 	if(g_Config.m_ClDDRaceBindsSet < 3)
 	{
-		Bind(KEY_W, "+jump", FreeOnly);
+		Bind(KEY_W, "+jump; +dummy_auto_hammer", FreeOnly);
 	}
 
 	g_Config.m_ClDDRaceBindsSet = 3;
