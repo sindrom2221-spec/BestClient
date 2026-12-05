@@ -219,6 +219,8 @@ if(TARGET_OS STREQUAL "android")
 endif()
 
 if(TARGET_OS STREQUAL "emscripten")
+  # Discord Rich Presence is not available in WebAssembly builds.
+  set(DISCORD OFF)
   include(${PROJECT_SOURCE_DIR}/cmake/toolchains/Emscripten.toolchain)
 endif()
 
