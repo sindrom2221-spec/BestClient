@@ -943,6 +943,7 @@ if(TARGET_OS STREQUAL "windows")
   set(PLATFORM_CLIENT_LIBS opengl32.lib winmm.lib imm32.lib)
   list(APPEND PLATFORM_CLIENT_LIBS mmdevapi.lib) # bestclient
   set(PLATFORM_LIBS)
+  list(APPEND PLATFORM_LIBS kernel32.lib) # Rust std synchronization APIs
   list(APPEND PLATFORM_LIBS shlwapi.lib) # PathIsRelativeW
   list(APPEND PLATFORM_LIBS version.lib) # GetFileVersionInfoSizeW
   list(APPEND PLATFORM_LIBS ws2_32.lib) # Windows sockets
