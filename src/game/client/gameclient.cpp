@@ -665,7 +665,8 @@ int CGameClient::OnSnapInput(int *pData, bool Dummy, bool Force)
 		return 0;
 	}
 
-	if(!g_Config.m_ClDummyHammer)
+	const bool DummyAutoHammer = g_Config.m_ClDummyAutoHammer && m_Controls.m_DummyAutoHammerActive;
+	if(!g_Config.m_ClDummyHammer && !DummyAutoHammer)
 	{
 		if(m_DummyFire != 0)
 		{

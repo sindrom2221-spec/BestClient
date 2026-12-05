@@ -114,7 +114,8 @@ float CPlayers::GetPlayerTargetAngle(
 {
 	if(GameClient()->PredictDummy() && GameClient()->m_aLocalIds[!g_Config.m_ClDummy] == ClientId)
 	{
-		const CNetObj_PlayerInput &Input = g_Config.m_ClDummyHammer ? GameClient()->m_HammerInput : GameClient()->m_DummyInput;
+		const bool DummyAutoHammer = g_Config.m_ClDummyAutoHammer && GameClient()->m_Controls.m_DummyAutoHammerActive;
+		const CNetObj_PlayerInput &Input = (g_Config.m_ClDummyHammer || DummyAutoHammer) ? GameClient()->m_HammerInput : GameClient()->m_DummyInput;
 		return angle(vec2(Input.m_TargetX, Input.m_TargetY));
 	}
 
