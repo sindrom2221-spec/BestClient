@@ -36,6 +36,7 @@ CControls::CControls()
 
 void CControls::OnReset()
 {
+	m_DummyAutoHammerActive = 0;
 	ResetInput(0);
 	ResetInput(1);
 
@@ -179,6 +180,12 @@ void CControls::ConKeyInputState(IConsole::IResult *pResult, void *pUserData)
 	// bestclient
 }
 
+void CControls::ConDummyAutoHammer(IConsole::IResult *pResult, void *pUserData)
+{
+	CControls *pControls = (CControls *)pUserData;
+	pControls->m_DummyAutoHammerActive = pResult->GetInteger(0) != 0;
+}
+
 void CControls::ConKeyInputCounter(IConsole::IResult *pResult, void *pUserData)
 {
 	CInputState *pState = (CInputState *)pUserData;
@@ -250,6 +257,7 @@ void CControls::OnConsoleInit()
 		static CInputState s_State = {this, {&m_aInputData[0].m_Fire, &m_aInputData[1].m_Fire}};
 		Console()->Register("+fire", "", CFGFLAG_CLIENT, ConKeyInputCounter, &s_State, "Fire");
 	}
+	Console()->Register("+dummy_auto_hammer", "", CFGFLAG_CLIENT, ConDummyAutoHammer, this, "Automatically hammer with dummy while held");
 	{
 		static CInputState s_State = {this, {&m_aShowHookColl[0], &m_aShowHookColl[1]}};
 		Console()->Register("+showhookcoll", "", CFGFLAG_CLIENT, ConKeyInputState, &s_State, "Show Hook Collision");
