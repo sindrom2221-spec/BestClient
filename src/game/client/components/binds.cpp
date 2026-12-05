@@ -561,5 +561,14 @@ void CBinds::SetDDRaceBinds(bool FreeOnly)
 		Bind(KEY_W, "+jump; +dummy_auto_hammer", FreeOnly);
 	}
 
+	// Preserve an existing W bind (including Pseudo-Fly) and append the hold action once.
+	const char *pWBind = Get(KEY_W, KeyModifier::NONE);
+	if(pWBind[0] && !str_find(pWBind, "+dummy_auto_hammer"))
+	{
+		char aWBind[1024];
+		str_format(aWBind, sizeof(aWBind), "%s; +dummy_auto_hammer", pWBind);
+		Bind(KEY_W, aWBind, false);
+	}
+
 	g_Config.m_ClDDRaceBindsSet = 3;
 }
